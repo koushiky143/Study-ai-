@@ -120,3 +120,5 @@ The app must open on a stunning, full-screen 3D animated Login / Sign-Up page. T
 
 
 project name: STUDY AI 
+
+GitHub:koushiky143
