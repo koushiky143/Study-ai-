@@ -117,3 +117,6 @@ The app must open on a stunning, full-screen 3D animated Login / Sign-Up page. T
 - Isolate API/service calls in a separate service module so the app can easily connect to a Flask backend, Firebase Firestore, or Groq/Vertex AI endpoints later.
 
 
+
+
+project name: STUDY AI 
