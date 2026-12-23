@@ -1,0 +1,172 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3D Login Stage Animations */
+@keyframes orbDriftA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate3d(40px, -30px, 0px) scale(1.08);
+  }
+  66% {
+    transform: translate3d(-25px, 35px, 0px) scale(0.95);
+  }
+}
+
+@keyframes orbDriftB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  50% {
+    transform: translate3d(-45px, -25px, 0px) scale(1.1);
+  }
+}
+
+@keyframes orbDriftC {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0px) scale(1);
+  }
+  40% {
+    transform: translate3d(30px, 40px, 0px) scale(0.92);
+  }
+  80% {
+    transform: translate3d(-35px, -15px, 0px) scale(1.06);
+  }
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotateX(8deg) rotateY(-12deg);
+  }
+  50% {
+    transform: translateY(-16px) rotateX(12deg) rotateY(-4deg);
+  }
+}
+
+@keyframes floatReverse {
+  0%, 100% {
+    transform: translateY(0px) rotateX(-6deg) rotateY(14deg);
+  }
+  50% {
+    transform: translateY(14px) rotateX(-12deg) rotateY(6deg);
+  }
+}
+
+@keyframes orbitSpin {
+  0% {
+    transform: rotateX(68deg) rotateY(18deg) rotateZ(0deg);
+  }
+  100% {
+    transform: rotateX(68deg) rotateY(18deg) rotateZ(360deg);
+  }
+}
+
+@keyframes orbitSpinAlt {
+  0% {
+    transform: rotateX(64deg) rotateY(-38deg) rotateZ(360deg);
+  }
+  100% {
+    transform: rotateX(64deg) rotateY(-38deg) rotateZ(0deg);
+  }
+}
+
+.orb-drift-a {
+  animation: orbDriftA 18s ease-in-out infinite;
+}
+
+.orb-drift-b {
+  animation: orbDriftB 22s ease-in-out infinite;
+}
+
+.orb-drift-c {
+  animation: orbDriftC 20s ease-in-out infinite;
+}
+
+.float-3d-a {
+  animation: floatSlow 9s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.float-3d-b {
+  animation: floatReverse 11s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.orbit-ring-a {
+  animation: orbitSpin 16s linear infinite;
+  transform-style: preserve-3d;
+}
+
+.orbit-ring-b {
+  animation: orbitSpinAlt 21s linear infinite;
+  transform-style: preserve-3d;
+}
+
+/* 3D Flashcard Flip Utilities */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .orb-drift-a,
+  .orb-drift-b,
+  .orb-drift-c,
+  .float-3d-a,
+  .float-3d-b,
+  .orbit-ring-a,
+  .orbit-ring-b {
+    animation: none !important;
+  }
+}
+
+/* Smooth subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(100, 116, 139, 0.55);
+}

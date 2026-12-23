@@ -1,0 +1,6 @@
+{
+  "name": "StudyAI",
+  "description": "AI-powered study companion that transforms uploaded materials into structured summaries, interactive flashcards, automated quizzes, adaptive schedules, and visual learning analytics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
