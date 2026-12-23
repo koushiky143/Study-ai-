@@ -1,3 +1,4 @@
+
 # StudyAI
 
 StudyAI is a study assistant web app with a Flask backend and a React (Vite) frontend.
