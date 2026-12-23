@@ -4,8 +4,64 @@
 Copy backend/.env.example to backend/.env and set:
 GROQ_API_KEY and GROQ_MODEL to switch from the deterministic local extractive engine to live Groq LLM generation.
 FIREBASE_PROJECT_ID and FIREBASE_API_KEY to switch off Local Mode automatically (see firestore.rules for cloud security rules).
-Overview
+Overvi
+student signs in, uploads material, studies it, practises, and then gets a plan shaped by the results. Quiz and review results feed the next round of practice.
 
+[Diagram: Results feed the next round of practice (learning loop)]
+
+- Study material
+- Quiz and flashcards
+- Grade on server
+- Update weak topics
+- Plan and schedule
+- Revise due topics
+- Study material → Quiz and flashcards
+- Quiz and flashcards → Grade on server
+- Grade on server → Update weak topics
+- Update weak topics → Plan and schedule
+- Plan and schedule → Revise due topics
+- Revise due topics → Study material
+
+Sign-in
+
+1. The student opens the login page and registers, signs in or chooses the demo account.
+2. With Firebase configured, Firebase Auth issues the token. In Local Mode, the backend checks the password hash and issues its own signed token.
+3. The frontend sends the token with each request, and the backend rejects missing or invalid ones.
+
+Upload and processing
+
+1. The student uploads a PDF, DOCX or TXT file.
+2. The backend validates the file and extracts its text.
+3. The text is split into overlapping chunks and saved under the user’s account.
+
+AI generation
+
+1. The student asks for a summary, quiz, flashcards or a tutor answer.
+2. The backend builds a versioned prompt, with the document text marked off as data.
+3. The Groq provider returns a reply, which is validated. Bad JSON gets one repair retry.
+4. The result is shown, or a clear error is returned.
+
+Quiz and adaptation
+
+1. The student picks adaptive or exam-pattern mode and answers the questions.
+2. The server grades the answers.
+3. The result is saved to history, weak-topic scores are updated and later difficulty adjusts.
+
+Revision and planning
+
+- Flashcards: the student reviews due cards, and SM-2 sets each next review date.
+- Planner: the student enters subjects, exam dates and difficulty. A rule-based scheduler builds the plan and reschedules it when needed.
+- Progress: analytics, streaks and XP reflect activity, and reports can be exported.
+
+Demo script for the evaluator
+
+1. Sign in with the demo account.
+2. Show a material and its summary, then open a source passage.
+3. Take a short quiz and show the history and weak topics.
+4. Review a flashcard, then show the planner and analytics.
+5. Finish on the About AI page and explain the checks on AI output.
+
+Steps that generate new AI content need a Groq API key.
 StudyAI is a React single-page app talking to a Flask REST API. The API holds the learning logic, calls Groq for AI generation and stores data in Cloud Firestore, or in a local JSON store when Firebase is not configured.
 
 [Diagram: The Flask API sits between the app and every service (system architecture)]
