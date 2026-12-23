@@ -115,4 +115,5 @@ The app must open on a stunning, full-screen 3D animated Login / Sign-Up page. T
 - Persist the authenticated user session, uploaded materials, summaries, flashcards, quiz history, weak topics, and study schedules in `localStorage`.
 - Pre-load realistic sample data on first visit so every chart, deck, quiz, and schedule looks rich and functional right after login, while still supporting live Gemini AI generation on new uploads.
 - Isolate API/service calls in a separate service module so the app can easily connect to a Flask backend, Firebase Firestore, or Groq/Vertex AI endpoints later.
+project name: study ai 
 
