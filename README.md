@@ -14,3 +14,19 @@ StudyAI is a study assistant web app with a Flask backend and a React (Vite) fro
 - **Auth:** Local demo mode; Firebase planned
 
 ## Project Structure
+## Getting Started
+
+### Prerequisites
+
+- Python 3.10+
+- Node.js 18+ and npm
+- Windows, macOS, or Linux
+
+### Backend
+
+```bash
+cd backend
+python -m venv venv
+venv\Scripts\activate        # Windows (macOS/Linux: source venv/bin/activate)
+pip install -r requirements.txt
+python app.py                # Runs on http://localhost:5000
